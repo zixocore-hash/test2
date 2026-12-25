@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Создай свой тест на дружбу и узнай, насколько хорошо друзья тебя знают.">
+  <title>Тест на дружбу</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Тест на дружбу — главная"><span class="brand-icon">♥</span><span>Тест на дружбу</span></a>
+  <nav><button class="nav-btn active" data-view="home">Главная</button><button class="nav-btn" data-view="create">Создать тест</button><button class="nav-btn" data-view="dashboard">Мои результаты</button></nav>
+</header>
+<main class="wrap">
+  <section id="home" class="view">
+    <div class="hero card">
+      <div class="hero-copy">
+        <div class="kicker"><span class="spark">✦</span> ТВОЯ ДРУЖБА В ОДНОМ ТЕСТЕ</div>
+        <h1>Кто знает тебя<br><em>лучше всех?</em></h1>
+        <p class="subtitle">Создай персональный тест, отправь ссылку друзьям и узнай, кто помнит даже самые мелкие детали о тебе.</p>
+        <div class="actions"><button class="btn primary" id="heroCreate">Создать мой тест <span>→</span></button><button class="btn soft" id="heroDemo">Посмотреть демо</button></div>
+        <div class="trust-row"><span>♡ Бесплатно</span><span>⌁ Без регистрации друзей</span><span>✦ Результаты и рейтинг</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-card card-back">✦<small>FRIENDS</small></div><div class="art-card card-front"><span class="big-heart">♥</span><b>FRIEND<br>CHECK</b><small>HOW WELL DO YOU KNOW ME?</small></div><span class="bubble bubble-one">+100%</span><span class="bubble bubble-two">besties ♡</span></div>
+    </div>
+    <div class="feature-grid">
+      <article class="feature"><div class="feature-icon lavender">✎</div><h3>Твой тест — твои правила</h3><p>Добавляй вопросы, варианты ответов и правильные ответы.</p></article>
+      <article class="feature"><div class="feature-icon peach">↗</div><h3>Одна ссылка для всех</h3><p>Поделись ссылкой в Telegram, Discord или где удобно.</p></article>
+      <article class="feature"><div class="feature-icon mint">♛</div><h3>Таблица лидеров</h3><p>Смотри проценты, ответы и кто набрал больше баллов.</p></article>
+    </div>
+    <div class="callout"><span>ⓘ</span><p><b>Важно:</b> это развлекательная игра. Процент показывает только совпадение ответов, а не ценность дружбы.</p></div>
+  </section>
+
+  <section id="create" class="view hidden">
+    <div class="page-heading"><div class="kicker">КОНСТРУКТОР</div><h2>Создай свой тест</h2><p>Придумай вопросы, выбери верные ответы — остальное сайт сделает сам.</p></div>
+    <div class="card form-card">
+      <label class="label" for="quizTitle">Название теста</label><input id="quizTitle" class="input" maxlength="60" value="Насколько хорошо ты меня знаешь?">
+      <label class="label" for="ownerName">Твоё имя или никнейм</label><input id="ownerName" class="input" maxlength="32" placeholder="Например, Алекс">
+      <div class="section-line"><div><h3>Вопросы</h3><p>От 5 до 20 вопросов. У каждого — 2–4 варианта.</p></div><span class="counter" id="questionCount">0 / 20</span></div>
+      <div id="builderQuestions"></div>
+      <button class="btn soft full" id="addQuestion">＋ Добавить вопрос</button>
+      <div class="builder-footer"><span class="small-muted">Правильные ответы нужны для подсчёта результата.</span><button class="btn primary" id="publishQuiz">Создать ссылку <span>→</span></button></div>
+      <div id="createNotice" class="notice" role="status"></div>
+    </div>
+  </section>
+
+  <section id="take" class="view hidden">
+    <div class="quiz-shell card">
+      <div class="quiz-top"><span class="pill">ТЕСТ ДЛЯ ДРУЗЕЙ</span><span id="stepLabel">1 / 10</span></div>
+      <div class="progress"><div id="progressFill"></div></div>
+      <div id="quizIntro" class="quiz-intro"><div class="avatar">♥</div><div class="kicker">ТЕБЯ ПРОВЕРЯЮТ НА ДРУЖБУ</div><h2 id="takeTitle">Насколько хорошо ты меня знаешь?</h2><p id="takeDescription">Ответь на вопросы и узнай свой результат.</p><button class="btn primary" id="beginQuiz">Начать тест →</button></div>
+      <div id="questionPane" class="hidden"><div class="kicker" id="questionNumber">ВОПРОС 1</div><h2 id="questionText" class="question-text"></h2><div id="answerOptions" class="option-list"></div><div class="quiz-controls"><button class="btn soft" id="prevQuestion">← Назад</button><button class="btn primary" id="nextQuestion">Далее →</button></div></div>
+      <div id="finishPane" class="hidden finish-pane"><div class="result-medal">★</div><div class="kicker">ТВОЙ РЕЗУЛЬТАТ</div><div class="score" id="finalScore">0%</div><h2 id="finalHeading">Хороший результат!</h2><p id="finalCopy"></p><label class="label left" for="friendName">Как тебя подписать в рейтинге?</label><input id="friendName" class="input" maxlength="32" placeholder="Твоё имя или никнейм"><button class="btn primary full" id="saveResult">Сохранить результат</button><div id="submitNotice" class="notice"></div><button class="text-button" id="shareScore">Поделиться результатом</button></div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="view hidden">
+    <div class="page-heading"><div class="kicker">ТОЛЬКО ДЛЯ ВЛАДЕЛЬЦА</div><h2>Твои тесты и результаты</h2><p>Введи свой секретный ключ владельца, чтобы открыть ответы друзей.</p></div>
+    <div class="card dashboard-card">
+      <label class="label" for="ownerToken">Секретный ключ владельца</label><input id="ownerToken" class="input" type="password" autocomplete="off" placeholder="Ключ, который сайт показал при создании теста">
+      <button class="btn primary full" id="loadDashboard">Открыть мои результаты</button>
+      <div id="dashboardNotice" class="notice"></div>
+      <div id="dashboardContent" class="hidden">
+        <div class="section-line leaderboard-head"><div><h3 id="dashQuizTitle">Рейтинг друзей</h3><p id="dashCount">0 прохождений</p></div><button class="btn soft small" id="refreshDashboard">Обновить ↻</button></div>
+        <div id="leaderboard"></div>
+      </div>
+    </div>
+  </section>
+  <footer><span class="footer-heart">♥</span> Сделано для друзей <span class="footer-dot">·</span> Тест на дружбу</footer>
+</main>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-box"><button id="closeModal" class="modal-close" aria-label="Закрыть">×</button><div class="modal-icon">✓</div><h2 id="modalTitle">Готово!</h2><p id="modalText"></p><div id="modalExtra"></div><button class="btn primary full" id="modalDone">Понятно</button></div></div>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
